@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/fredoka/400.css";
+@import "@fontsource/fredoka/500.css";
+@import "@fontsource/fredoka/600.css";
+@import "@fontsource/fredoka/700.css";
+
+:root {
+  --bg: #FFFDF6;
+  --primary: #D8F3DC;
+  --secondary: #95D5B2;
+  --dark-green: #40916C;
+  --accent: #FFD166;
+  --text: #1a2e25;
+  --text-muted: #5a7a6a;
+  --card-bg: #ffffff;
+  --border: #e8f5ec;
+  --shadow: 0 4px 24px rgba(64,145,108,0.08);
+}
+
+.dark {
+  --bg: #0f1f18;
+  --primary: #1a3a2a;
+  --secondary: #2d6b50;
+  --dark-green: #74c69d;
+  --accent: #FFD166;
+  --text: #e8f5ec;
+  --text-muted: #95D5B2;
+  --card-bg: #162a20;
+  --border: #1e3d2c;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-dark-green: var(--dark-green);
+  --color-accent: var(--accent);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-card: var(--card-bg);
+  --color-border: var(--border);
+  --font-sans: 'Poppins', sans-serif;
+  --font-heading: 'Fredoka', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fredoka', sans-serif;
+}
+
+::selection {
+  background: var(--secondary);
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 3px;
+}
+
+.grain-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(64,145,108,0.15);
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 40px 12px;
+  box-shadow: 2px 4px 16px rgba(0,0,0,0.12);
+  transform-origin: center;
+}
+
+.blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.float { animation: float 6s ease-in-out infinite; }
+.wiggle { animation: wiggle 3s ease-in-out infinite; }
+
+.glass {
+  background: rgba(255,253,246,0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.dark .glass {
+  background: rgba(15,31,24,0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+}
